@@ -30,9 +30,9 @@ A child with an adult, an older adult, a first-time visitor, and someone unfamil
    - Platforms and interchanges answered right count as learned, misses come back sooner, and rounds lean towards stations in Saved trips. Progress stays in the passport.
    - Play works offline. Platform and Next stop need only the app. Change here and Faster or cheaper start from stations whose journey pack is already saved; the Play page says how many are saved while the rest download. Next stop chooses the line.
 6. **Lines** — one line at a time: pick a line, then a station for its brief. On a wide screen the line chart sits beside the station detail.
-7. **Help** — how to use the app, verified contacts, text size, Day/Night/Contrast, offline status, privacy, and sources.
+7. **More** (address `/help`) — how to use the app, verified contacts, text size, Day/Night/Contrast, offline status, privacy, and sources.
 
-Plan, Status, Saved, City, Play, Lines, and Help live in a top bar. The bar does not cover the page.
+Plan, Saved, Status, and More live in a top bar. City, Play, and Lines start hidden; switches under Tabs in More add them to the bar, and the choice stays on the device. Their addresses still open, and a hidden tab shows in the bar while it is the open screen. The bar does not cover the page.
 
 Station details open from search, Lines, and journey results. They are not a top-level destination.
 
