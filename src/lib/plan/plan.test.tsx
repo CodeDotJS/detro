@@ -210,7 +210,7 @@ describe("plan screen", () => {
     expect(html.indexOf("#f6d71a")).toBeLessThan(html.indexOf("#c0282c"))
   })
 
-  it("keeps the independent notice and snapshot note on Help", () => {
+  it("keeps the independent notice and snapshot note on More", () => {
     const html = renderToStaticMarkup(
       <HelpView
         copy={copy}
@@ -222,13 +222,15 @@ describe("plan screen", () => {
         onTextSize={() => undefined}
         onClear={() => undefined}
         onDismissNotice={() => undefined}
+        shownTabs={new Set()}
+        onToggleTab={() => undefined}
       />,
     )
     expect(html).toContain("Not an official DMRC app")
     expect(html).not.toContain("हिन्दी")
     expect(html).toContain("not a live planner")
     expect(html).toContain("Open Status for the closed list. On Plan, Alternative is the ride via the nearest open gate.")
-    expect(html).toContain("Open Play to name the next stop, find where to change, pick the right platform")
+    expect(html).toContain("Turn on Play under Tabs to name the next stop, find where to change, pick the right platform")
     expect(html).toContain("Theme")
     expect(html).toContain("Day")
     expect(html).toContain("Theme: Day. Switch theme.")
@@ -271,14 +273,46 @@ describe("plan screen", () => {
     expect(html).not.toContain("Save a trip from Plan")
   })
 
-  it("lists tabs as Plan Status Saved City Play Lines Help", () => {
+  it("hides Play, City, and Lines until More turns them on", () => {
+    const html = renderToStaticMarkup(<TabBar copy={copy} tab="plan" onTab={() => undefined} shown={new Set()} />)
+    expect(html).toContain('href="/"')
+    expect(html).toContain('href="/status"')
+    expect(html).toContain('href="/saved"')
+    expect(html).toContain('href="/help"')
+    expect(html).not.toContain('href="/city"')
+    expect(html).not.toContain('href="/play"')
+    expect(html).not.toContain('href="/lines"')
+  })
+
+  it("offers a switch for each optional tab on More", () => {
     const html = renderToStaticMarkup(
-      <TabBar copy={copy} tab="plan" onTab={() => undefined} />,
+      <HelpView
+        copy={copy}
+        textSize={12}
+        snapshotDate="2026-09-30"
+        notice={null}
+        journeyAt="2026-09-30 12:00"
+        statusAt="2026-10-12 23:23"
+        onTextSize={() => undefined}
+        onClear={() => undefined}
+        onDismissNotice={() => undefined}
+        shownTabs={new Set(["lines"])}
+        onToggleTab={() => undefined}
+      />,
+    )
+    expect(html).toContain(copy.tabsTitle)
+    expect(html.match(/role="switch"/g)?.length).toBe(3)
+    expect(html).toMatch(/aria-checked="true"[^>]*>[\s\S]*?Lines/)
+  })
+
+  it("lists tabs as Plan Saved Status City Play Lines More", () => {
+    const html = renderToStaticMarkup(
+      <TabBar copy={copy} tab="plan" onTab={() => undefined} shown={new Set(["city", "play", "lines"])} />,
     )
     expect(html.indexOf('href="/"')).toBeGreaterThan(-1)
-    expect(html.indexOf('href="/status"')).toBeGreaterThan(html.indexOf('href="/"'))
-    expect(html.indexOf('href="/saved"')).toBeGreaterThan(html.indexOf('href="/status"'))
-    expect(html.indexOf('href="/city"')).toBeGreaterThan(html.indexOf('href="/saved"'))
+    expect(html.indexOf('href="/saved"')).toBeGreaterThan(html.indexOf('href="/"'))
+    expect(html.indexOf('href="/status"')).toBeGreaterThan(html.indexOf('href="/saved"'))
+    expect(html.indexOf('href="/city"')).toBeGreaterThan(html.indexOf('href="/status"'))
     expect(html.indexOf('href="/play"')).toBeGreaterThan(html.indexOf('href="/city"'))
     expect(html.indexOf('href="/lines"')).toBeGreaterThan(html.indexOf('href="/play"'))
     expect(html.indexOf('href="/help"')).toBeGreaterThan(html.indexOf('href="/lines"'))

@@ -105,6 +105,8 @@ export type Copy = {
   textNormal: string
   textLarger: string
   theme: string
+  tabsTitle: string
+  tabsHelp: string
   themeName: { day: string; night: string; contrast: string }
   themeSwitch: (name: string) => string
   clearData: string
@@ -306,7 +308,7 @@ export const copy = {
   navLabel: "Primary",
   plan: "Plan",
   lines: "Lines",
-  help: "Help",
+  help: "More",
   saved: "Saved",
   onlineStatus: "Online",
   offlineStatus: "Offline",
@@ -330,17 +332,19 @@ export const copy = {
   howToUse: "How to use this app",
   howStep1: "Choose where you start and where you are going.",
   howStep2: "Read which train to take and where to change.",
-  howStep3: "Open Lines to look at a line or pick a station.",
+  howStep3: "Turn on Lines under Tabs to look at a line or pick a station.",
   howStep4: "Open Status for the closed list. On Plan, Alternative is the ride via the nearest open gate.",
   textSize: "Text size",
   textSmall: "Small text",
   textNormal: "Normal text",
   textLarger: "Larger text",
   theme: "Theme",
+  tabsTitle: "Tabs",
+  tabsHelp: "Show more tabs in the top bar. The choice stays on this phone.",
   themeName: { day: "Day", night: "Night", contrast: "Contrast" },
   themeSwitch: (name) => `Theme: ${name}. Switch theme.`,
   clearData: "Clear saved data on this device",
-  cleared: "Saved text size, theme, trips, and Play passport were cleared.",
+  cleared: "Saved text size, theme, tabs, trips, and Play passport were cleared.",
   snapshotHelp: (date) => `Station and line information was saved on ${date}.`,
   sources: "Data comes from the Delhi Metro website backend. This app is independent.",
   noBrief: "More detail for this station is not in the saved snapshot yet.",

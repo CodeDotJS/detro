@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Wifi, WifiOff } from "lucide-react"
 import { pathForTab } from "../lib/nav"
+import { visibleTabs, type OptionalTab } from "../lib/plan/tabs"
 import type { Copy } from "../i18n/copy"
 import { playCopy } from "../i18n/play"
 
@@ -10,12 +11,15 @@ export function TabBar({
   copy,
   tab,
   onTab,
+  shown,
   savedLand = 0,
   savedCount = 0,
 }: {
   copy: Copy
   tab: Tab
   onTab: (tab: Tab) => void
+  /** Optional tabs turned on in Help. */
+  shown: ReadonlySet<OptionalTab>
   /** Bumps each time a trip is saved, so the Saved tab can catch it. */
   savedLand?: number
   savedCount?: number
@@ -27,15 +31,7 @@ export function TabBar({
     const id = window.setTimeout(() => setLanding(false), 1100)
     return () => window.clearTimeout(id)
   }, [savedLand])
-  const items: Array<{ id: Tab; label: string }> = [
-    { id: "plan", label: copy.plan },
-    { id: "status", label: copy.status },
-    { id: "saved", label: copy.saved },
-    { id: "city", label: copy.cityMap },
-    { id: "play", label: playCopy.tab },
-    { id: "lines", label: copy.lines },
-    { id: "help", label: copy.help },
-  ]
+  const items = visibleTabs(shown, tab).map((id) => ({ id, label: tabLabel(id, copy) }))
   return (
     <nav className="tabbar" aria-label={copy.navLabel}>
       {items.map((item) => (
@@ -63,6 +59,16 @@ export function TabBar({
       ))}
     </nav>
   )
+}
+
+export function tabLabel(tab: Tab, copy: Copy): string {
+  if (tab === "plan") return copy.plan
+  if (tab === "status") return copy.status
+  if (tab === "saved") return copy.saved
+  if (tab === "city") return copy.cityMap
+  if (tab === "play") return playCopy.tab
+  if (tab === "lines") return copy.lines
+  return copy.help
 }
 
 export function SignalMark({ copy, online }: { copy: Copy; online: boolean }) {

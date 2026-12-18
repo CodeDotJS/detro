@@ -12,6 +12,7 @@ import { alternateRide, journeyAllowed, planRoute, sameRide } from "./lib/transi
 import { startLineCode } from "./lib/transit/routeMap"
 import { readSelection, writeSelection } from "./lib/plan/selection"
 import { defaultTheme, themeStorageKey } from "./lib/plan/theme"
+import { clearShownTabs, readShownTabs, toggleShownTab, type OptionalTab } from "./lib/plan/tabs"
 import { readTextSize, textDefault, textStorageKey } from "./lib/plan/textSize"
 import { createPlanState, planReducer, routeBlockReason } from "./lib/plan/state"
 import {
@@ -86,7 +87,7 @@ function pageMeta(tab: Tab): { title: string; description: string } {
   }
   if (tab === "help") {
     return {
-      title: "Help · DETRO",
+      title: "More · DETRO",
       description: "How to plan a Delhi Metro trip in DETRO. An independent guide, not an official DMRC app.",
     }
   }
@@ -166,6 +167,7 @@ export function App() {
   const [textSize, setTextSize] = useState(readTextSize)
   const [helpNotice, setHelpNotice] = useState<string | null>(null)
   const [trips, setTrips] = useState<SavedTrip[]>(readStoredTrips)
+  const [shownTabs, setShownTabs] = useState<Set<OptionalTab>>(readStoredShownTabs)
   const [savedMark, setSavedMark] = useState<{ n: number; fromCode: string; toCode: string } | null>(null)
   const [statusPolledAt, setStatusPolledAt] = useState<string | null>(null)
   useEffect(() => {
@@ -672,16 +674,31 @@ export function App() {
       localStorage.removeItem(themeStorageKey)
       clearTrips(localStorage)
       clearPlayProgress(localStorage)
+      clearShownTabs(localStorage)
     } catch {
       // The controls still reset on screen.
     }
     setTheme(defaultTheme)
     setTextSize(textDefault)
     setTrips([])
+    setShownTabs(new Set())
     setPlayProgress(emptyPlayProgress())
     dispatch({ type: "apply-language", names: namesFor(snapshot.stations, "en") })
     clearResult()
     setHelpNotice(copy.cleared)
+  }
+
+  function toggleTab(next: OptionalTab) {
+    try {
+      setShownTabs(toggleShownTab(localStorage, next))
+    } catch {
+      setShownTabs((current) => {
+        const flipped = new Set(current)
+        if (flipped.has(next)) flipped.delete(next)
+        else flipped.add(next)
+        return flipped
+      })
+    }
   }
 
   function viewRouteOnMap(shown: Journey) {
@@ -736,6 +753,7 @@ export function App() {
         copy={copy}
         tab={tab}
         onTab={openTab}
+        shown={shownTabs}
         savedLand={savedMark?.n ?? 0}
         savedCount={trips.length}
       />
@@ -928,6 +946,8 @@ export function App() {
         onTextSize={setTextSize}
         onClear={clearSavedData}
         onDismissNotice={() => setHelpNotice(null)}
+        shownTabs={shownTabs}
+        onToggleTab={toggleTab}
       />
     ) : null}
     </div>
@@ -948,6 +968,14 @@ function readStoredTrips(): SavedTrip[] {
     return readTrips(localStorage)
   } catch {
     return []
+  }
+}
+
+function readStoredShownTabs(): Set<OptionalTab> {
+  try {
+    return readShownTabs(localStorage)
+  } catch {
+    return new Set()
   }
 }
 

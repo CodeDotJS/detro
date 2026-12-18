@@ -1,7 +1,9 @@
 import type { Copy } from "../i18n/copy"
 import { playCopy } from "../i18n/play"
+import { optionalTabs, type OptionalTab } from "../lib/plan/tabs"
 import { textMax, textMin } from "../lib/plan/textSize"
 import { Notice } from "./Notice"
+import { tabLabel } from "./TabBar"
 import { ThemeCycle } from "./ThemeCycle"
 
 export function HelpView({
@@ -14,6 +16,8 @@ export function HelpView({
   onTextSize,
   onClear,
   onDismissNotice,
+  shownTabs,
+  onToggleTab,
 }: {
   copy: Copy
   textSize: number
@@ -24,6 +28,8 @@ export function HelpView({
   onTextSize: (size: number) => void
   onClear: () => void
   onDismissNotice: () => void
+  shownTabs: ReadonlySet<OptionalTab>
+  onToggleTab: (tab: OptionalTab) => void
 }) {
   return (
     <main className="sheet">
@@ -60,6 +66,30 @@ export function HelpView({
       <section>
         <h2>{copy.theme}</h2>
         <ThemeCycle copy={copy} named />
+      </section>
+      <section>
+        <h2>{copy.tabsTitle}</h2>
+        <p>{copy.tabsHelp}</p>
+        <div className="tab-toggles">
+          {optionalTabs.map((tab) => {
+            const on = shownTabs.has(tab)
+            return (
+              <button
+                key={tab}
+                type="button"
+                role="switch"
+                aria-checked={on}
+                className="tab-toggle"
+                onClick={() => onToggleTab(tab)}
+              >
+                <span className="tab-toggle-label">{tabLabel(tab, copy)}</span>
+                <span className="tab-toggle-track" aria-hidden="true">
+                  <span className="tab-toggle-knob" />
+                </span>
+              </button>
+            )
+          })}
+        </div>
       </section>
       <section>
         <h2>{copy.freshnessTitle}</h2>

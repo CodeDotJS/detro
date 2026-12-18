@@ -1,7 +1,7 @@
 export const playCopy = {
   tab: "Play",
   howTo:
-    "Open Play to name the next stop, find where to change, pick the right platform, or compare two trips. What you get right is kept in your passport.",
+    "Turn on Play under Tabs to name the next stop, find where to change, pick the right platform, or compare two trips. What you get right is kept in your passport.",
   lead: "Four games built from the saved network. Each round is 8 questions.",
   ruleTokens: "3 tokens a round",
   ruleExpress: "3 in a row is Express",
