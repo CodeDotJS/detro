@@ -24,7 +24,7 @@ The network, the fares, the platforms, and the first and last trains come from a
 | Offline | After this browser has loaded the app once, the snapshot still plans the trip with the network off. |
 | Saved trips | Own tab. Stored on this device. A shared link carries the two station codes. |
 | Play | Four games from the saved network: Next stop, Change here, Platform, and Faster or cheaper. Stamp stations, learn platforms and interchanges, and climb the ranks. Progress stays in the passport. |
-| Help | Usage, text size, and the snapshot date. |
+| More | Usage, text size, and the snapshot date. |
 
 254 stations are in the snapshot. The city map omits the ones with no saved position. Plan and Lines still include them.
 
@@ -78,14 +78,14 @@ The file limits, the API token, and the order of steps are in [`docs/DEPLOYMENT.
 1. Choose the two stations. The ride shows the line, the direction, and the stops.
 2. When that pair is in the snapshot, the fare, the platform, and the first and last train are on the same screen.
 3. Save the trip on this device, or share a link that carries the two station codes.
-4. Lines and City open from the same trip. Help holds text size, theme, and the snapshot date.
+4. Lines and City open from the same trip. More holds text size, theme, and the snapshot date.
 5. With the network off, a browser that has loaded the app once still opens that trip.
 
 | Kind | Where | How long |
 | --- | --- | --- |
 | Lines, stations, fares, platforms | The snapshot in this repo | Saved 30 September 2026 |
 | Street map | `public/map-tiles/` | Zoom 9 through 14 |
-| Saved trips, text size, theme | This browser | Until cleared on Help |
+| Saved trips, text size, theme | This browser | Until cleared on More |
 
 The product scope is [`docs/PRODUCT.md`](docs/PRODUCT.md). The upstream API record is [`docs/DMRC_API.md`](docs/DMRC_API.md).
 
