@@ -1,4 +1,10 @@
 {
   "fetchedAt": "2026-11-25T08:00:34.000",
+  "serviceUpdate": {
+    "dated": "31.12.2026",
+    "fetchedAt": "2026-12-31T20:01:05.000",
+    "text": "New Delhi, Dated: 31.12.2026\nFor the convenience of passengers on New Year's Eve (31st December, 2026), Delhi Metro will extend its services on all Lines tonight except on the Airport Express Line and Magenta Line Extension (Majlis Park - Deepali Chowk).\nThe last train services from the terminal stations will depart at 01:00 AM instead of the usual 11:00 PM. The frequency of trains will be 20 minutes during the extended train timings.\nPassengers are advised to plan their journey accordingly and make use of the extended metro services.",
+    "title": "SERVICE UPDATE"
+  },
   "stations": {}
 }
